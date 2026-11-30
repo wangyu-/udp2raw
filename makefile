@@ -76,7 +76,7 @@ mips24kc_le_asm_aes: git_version
 amd64:git_version
 	${cc_amd64}   -o ${NAME}_$@    -I. ${SOURCES} ${FLAGS} -lrt -static -O2 -lgcc_eh -ggdb
 amd64_hw_aes:git_version
-	${cc_amd64}   -o ${NAME}_$@   -I. ${SOURCES_AES_ACC} ${FLAGS} -lrt -static -O2 lib/aes_acc/asm/x64.S -lgcc_eh -ggdb
+	${cc_amd64}   -o ${NAME}_$@   -I. ${SOURCES_AES_ACC} ${FLAGS} -lrt -static -O2 lib/aes_acc/asm/x64.S -lgcc_eh -ggdb     # this supports dynamic detect, which fallbacks to asm (with sse) if hw (aes-ni) not available
 x86:git_version
 	${cc_x86}   -o ${NAME}_$@      -I. ${SOURCES} ${FLAGS} -lrt -static -O2 -lgcc_eh -ggdb
 x86_asm_aes:git_version
@@ -87,6 +87,10 @@ arm_asm_aes:git_version
 	${cc_arm}   -o ${NAME}_$@    -I. ${SOURCES_AES_ACC} ${FLAGS} -lrt -static -O2 lib/aes_acc/asm/arm.S -lgcc_eh
 arm64:git_version
 	${cc_arm64}   -o ${NAME}_$@      -I. ${SOURCES} ${FLAGS} -lrt -static -O2 -lgcc_eh
+arm64_hw_aes:git_version
+	${cc_arm64}   -o ${NAME}_$@      -I. ${SOURCES_AES_ACC} ${FLAGS} -lrt -static -O2 lib/aes_acc/asm/arm64.S -lgcc_eh -march=armv8-a+crypto   # this is hw (armv8a crypto extension) only
+arm64_asm_aes:git_version
+	${cc_arm64}   -o ${NAME}_$@      -I. ${SOURCES_AES_ACC} ${FLAGS} -lrt -static -O2 lib/aes_acc/asm/arm64.S -lgcc_eh    #this is asm only (with neon)
 
 release: ${TARGETS}
 	cp git_version.h version.txt
